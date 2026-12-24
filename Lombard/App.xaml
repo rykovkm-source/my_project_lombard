@@ -1,7 +1,7 @@
 <Application x:Class="Lombard.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             StartupUri="Windows/MainWindow.xaml"
+             StartupUri="Windows/LoginWindow.xaml"
              DispatcherUnhandledException="OnUnhandledException">
     <Application.Resources>
         <SolidColorBrush x:Key="Navy" Color="#1F2F46"/>

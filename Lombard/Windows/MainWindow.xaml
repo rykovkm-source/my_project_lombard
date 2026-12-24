@@ -12,13 +12,13 @@
         <DockPanel Background="{StaticResource Navy}">
             <StackPanel DockPanel.Dock="Bottom" Margin="14">
                 <TextBlock x:Name="UserText" Foreground="#B8C4D0" TextWrapping="Wrap" Margin="0,0,0,10"/>
-                <Button Content="Сменить пользователя" Margin="0"/>
+                <Button Content="Сменить пользователя" Click="Logout_Click" Margin="0"/>
             </StackPanel>
             <StackPanel Margin="14">
                 <TextBlock Text="Ломбард" Foreground="White" FontSize="24" FontWeight="Bold" Margin="0,6,0,22"/>
                 <Button Content="Главная" Margin="0,0,0,8"/>
-                <Button Content="Клиенты" Margin="0,0,0,8"/>
-                <Button Content="Договоры" Margin="0,0,0,8"/>
+                <Button Content="Клиенты" Click="Clients_Click" Margin="0,0,0,8"/>
+                <Button Content="Договоры" Click="Contracts_Click" Margin="0,0,0,8"/>
                 <Button Content="Имущество и склад" Margin="0,0,0,8"/>
                 <Button x:Name="ReportsButton" Content="Отчёты" Margin="0,0,0,8"/>
             </StackPanel>

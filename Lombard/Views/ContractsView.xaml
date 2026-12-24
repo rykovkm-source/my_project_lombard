@@ -1,0 +1,37 @@
+<UserControl x:Class="Lombard.Views.ContractsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="Договоры займа (залоговые билеты)" Style="{StaticResource Title}"/>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+            <TextBlock Text="Поиск: " VerticalAlignment="Center" Margin="0,0,6,8"/>
+            <TextBox x:Name="SearchBox" Width="240" Margin="0,0,12,8" TextChanged="Filter_Changed"
+                     ToolTip="Номер договора, клиент или вещь"/>
+            <TextBlock Text="Статус: " VerticalAlignment="Center" Margin="0,0,6,8"/>
+            <ComboBox x:Name="StatusBox" Width="150" Margin="0,0,0,8" SelectionChanged="Filter_Changed"/>
+        </StackPanel>
+        <WrapPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+            <Button x:Name="NewButton" Content="Новый договор" Click="New_Click"/>
+            <Button x:Name="RedeemButton" Content="Выкуп" Click="Redeem_Click"/>
+            <Button x:Name="PartialButton" Content="Частичный выкуп" Click="Partial_Click"/>
+            <Button x:Name="ExtendButton" Content="Продлить" Click="Extend_Click"/>
+            <Button x:Name="AuctionButton" Content="На аукцион" Click="Auction_Click"/>
+            <Button x:Name="SellButton" Content="Продать" Click="Sell_Click"/>
+        </WrapPanel>
+        <TextBlock DockPanel.Dock="Bottom" x:Name="DetailsText" Margin="0,10,0,0" TextWrapping="Wrap"/>
+        <DataGrid x:Name="Grid" SelectionChanged="Grid_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="45"/>
+                <DataGridTextColumn Header="Клиент" Binding="{Binding ClientName}" Width="*" MinWidth="150"/>
+                <DataGridTextColumn Header="Вещь" Binding="{Binding ItemName}" Width="140"/>
+                <DataGridTextColumn Header="Долг" Binding="{Binding Loan, StringFormat=N2}" Width="85"/>
+                <DataGridTextColumn Header="Выдан" Binding="{Binding IssueDate, StringFormat=dd.MM.yyyy}" Width="90"/>
+                <DataGridTextColumn Header="Вернуть до" Binding="{Binding DueDate, StringFormat=dd.MM.yyyy}" Width="100"/>
+                <DataGridTextColumn Header="Проценты" Binding="{Binding Interest, StringFormat=N2}" Width="85"/>
+                <DataGridTextColumn Header="Пени" Binding="{Binding Penalty, StringFormat=N2}" Width="70"/>
+                <DataGridTextColumn Header="К оплате" Binding="{Binding Total, StringFormat=N2}" Width="90"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>
