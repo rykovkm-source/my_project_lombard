@@ -2,7 +2,6 @@ using System.Data;
 
 namespace Lombard.Data;
 
-/// <summary>Все SQL-запросы программы.</summary>
 public static class Repository
 {
     public static User? Login(string login, string password, string role)
@@ -11,8 +10,6 @@ public static class Repository
             login, Schema.Hash(login, password), role).Rows;
         return rows.Count == 0 ? null : new User { Login = login, Role = role, Name = Str(rows[0], "ФИО") };
     }
-
-    // ---------- клиенты ----------
 
     public static List<Client> Clients() =>
         Db.Query("SELECT * FROM [Клиенты] ORDER BY [Фамилия], [Имя]").Rows.Cast<DataRow>().Select(r => new Client
@@ -46,8 +43,6 @@ public static class Repository
             throw new InvalidOperationException("Нельзя удалить клиента, у которого есть договоры.");
         Db.Execute("DELETE FROM [Клиенты] WHERE [КодКлиента] = ?", id);
     }
-
-    // ---------- договоры и имущество ----------
 
     public static List<ItemType> ItemTypes() =>
         Db.Query("SELECT * FROM [Типы товара] ORDER BY [Код типа]").Rows.Cast<DataRow>()
@@ -108,8 +103,6 @@ public static class Repository
         return contractId;
     }
 
-    // ---------- операции по договору ----------
-
     public static void Redeem(Contract c, User user) => Db.Transaction(tx =>
     {
         RequireOpen(c);
@@ -117,7 +110,7 @@ public static class Repository
         Log(tx, c.Id, Operation.Redemption, c.Total, c.Loan, c.Interest, c.Penalty, user);
     });
 
-    /// <summary>Частичный выкуп: сначала гасятся пени и проценты, остаток уменьшает долг.</summary>
+    // Сначала гасятся пени и проценты, остаток уменьшает долг
     public static void PartialRedeem(Contract c, decimal amount, User user) => Db.Transaction(tx =>
     {
         RequireOpen(c);
@@ -130,7 +123,6 @@ public static class Repository
         Log(tx, c.Id, Operation.Partial, amount, principal, c.Interest, c.Penalty, user);
     });
 
-    /// <summary>Продление: клиент платит проценты и пени, срок переносится.</summary>
     public static void Extend(Contract c, int days, User user) => Db.Transaction(tx =>
     {
         RequireOpen(c);
@@ -171,8 +163,7 @@ public static class Repository
                 UserLogin = Str(r, "Логин")
             }).ToList();
 
-    // До какой даты проценты уже оплачены. Обычно это сегодня, а при оплате в день выдачи - завтра,
-    // потому что за первый день проценты уже взяты.
+    // До какой даты оплачены проценты (при оплате в день выдачи - до завтра, первый день уже взят)
     private static DateTime PaidUntil(Contract c) => c.AccrualDate.AddDays(Calculator.Days(c, DateTime.Today));
 
     private static void RequireOpen(Contract c)

@@ -10,6 +10,9 @@ public partial class ContractWindow : Window
     public ContractWindow(User user)
     {
         InitializeComponent();
+        AppraisalBox.PreviewTextInput += Input.Money;
+        LoanBox.PreviewTextInput += Input.Money;
+        RateBox.PreviewTextInput += Input.Money;
         _user = user;
         ClientBox.ItemsSource = Repository.Clients();
         TypeBox.ItemsSource = Repository.ItemTypes();

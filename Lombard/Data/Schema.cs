@@ -4,10 +4,7 @@ using System.Text;
 
 namespace Lombard.Data;
 
-/// <summary>
-/// Добавляет в базу то, чего не было в первой версии на Access: пользователей, журнал операций
-/// и новые поля. Уже существующие данные не удаляются.
-/// </summary>
+// Добавляет в старую базу новые таблицы и поля, существующие данные не удаляются
 public static class Schema
 {
     public static void Upgrade()
@@ -33,7 +30,7 @@ public static class Schema
         if (!TableExists("Пользователи"))
         {
             Db.Execute("CREATE TABLE [Пользователи] ([Логин] TEXT(30) PRIMARY KEY, [ХешПароля] TEXT(64), [Роль] TEXT(30), [ФИО] TEXT(100))");
-            // учебные учётные записи, пароли перечислены в README.md
+            // пароли учебных пользователей перечислены в README.md
             AddUser("admin", "admin123", User.Admin, "Администратор системы");
             AddUser("tovaroved", "tovar123", User.Appraiser, "Дежурный товаровед");
             AddUser("kassir", "kassa123", User.Cashier, "Дежурный кассир");

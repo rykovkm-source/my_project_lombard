@@ -1,6 +1,5 @@
 namespace Lombard;
 
-/// <summary>Расчёт процентов и пеней.</summary>
 public static class Calculator
 {
     public const double DefaultRate = 0.3;   // % в день за пользование займом

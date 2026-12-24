@@ -4,7 +4,6 @@ using System.IO;
 
 namespace Lombard.Data;
 
-/// <summary>Подключение к Access через OleDb.</summary>
 public static class Db
 {
     public static string FilePath { get; set; } = Path.Combine(AppContext.BaseDirectory, "Lombard.accdb");
@@ -54,7 +53,7 @@ public static class Db
         command.ExecuteNonQuery();
     }
 
-    /// <summary>Несколько запросов как одно действие: либо выполнятся все, либо ни один.</summary>
+    // Несколько запросов как одно действие: либо выполнятся все, либо ни один
     public static void Transaction(Action<Tx> action)
     {
         using var connection = Open();

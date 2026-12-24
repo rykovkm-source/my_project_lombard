@@ -11,6 +11,7 @@ public partial class ClientWindow : Window
     public ClientWindow(Client client)
     {
         InitializeComponent();
+        PassportBox.PreviewTextInput += Input.Digits;
         _client = client;
         LastBox.Text = client.LastName;
         FirstBox.Text = client.FirstName;

@@ -2,7 +2,7 @@ using System.Windows;
 
 namespace Lombard.Windows;
 
-/// <summary>Маленькое окно для ввода одного числа (сумма, цена, количество дней).</summary>
+// Маленькое окно для ввода одного числа
 public partial class ValueWindow : Window
 {
     public decimal Value { get; private set; }
@@ -12,7 +12,8 @@ public partial class ValueWindow : Window
         InitializeComponent();
         Title = title;
         PromptText.Text = prompt;
-        Input.SetMode(ValueBox, mode);
+        if (mode == "Digits") ValueBox.PreviewTextInput += Input.Digits;
+        else ValueBox.PreviewTextInput += Input.Money;
         ValueBox.Text = initial;
         ValueBox.Focus();
         ValueBox.SelectAll();
