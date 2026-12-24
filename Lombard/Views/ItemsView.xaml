@@ -1,0 +1,25 @@
+<UserControl x:Class="Lombard.Views.ItemsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="Залоговое имущество и склад" Style="{StaticResource Title}"/>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+            <TextBlock Text="Категория: " VerticalAlignment="Center" Margin="0,0,6,8"/>
+            <ComboBox x:Name="TypeBox" Width="220" Margin="0,0,12,8" SelectionChanged="Filter_Changed"/>
+            <CheckBox x:Name="StoredBox" Content="Только то, что сейчас на складе" IsChecked="True"
+                      VerticalAlignment="Center" Margin="0,0,0,8" Click="Filter_Changed"/>
+        </StackPanel>
+        <TextBlock DockPanel.Dock="Bottom" x:Name="SummaryText" Margin="0,10,0,0"/>
+        <DataGrid x:Name="Grid">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Код" Binding="{Binding ItemId}" Width="60"/>
+                <DataGridTextColumn Header="Название" Binding="{Binding ItemName}" Width="*"/>
+                <DataGridTextColumn Header="Категория" Binding="{Binding TypeName}" Width="*"/>
+                <DataGridTextColumn Header="Характеристики" Binding="{Binding ItemDescription}" Width="2*"/>
+                <DataGridTextColumn Header="Оценка" Binding="{Binding Appraisal, StringFormat=N2}" Width="100"/>
+                <DataGridTextColumn Header="Договор" Binding="{Binding Id}" Width="80"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="110"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

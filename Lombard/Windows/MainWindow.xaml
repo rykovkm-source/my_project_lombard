@@ -16,11 +16,11 @@
             </StackPanel>
             <StackPanel Margin="14">
                 <TextBlock Text="Ломбард" Foreground="White" FontSize="24" FontWeight="Bold" Margin="0,6,0,22"/>
-                <Button Content="Главная" Margin="0,0,0,8"/>
+                <Button Content="Главная" Click="Home_Click" Margin="0,0,0,8"/>
                 <Button Content="Клиенты" Click="Clients_Click" Margin="0,0,0,8"/>
                 <Button Content="Договоры" Click="Contracts_Click" Margin="0,0,0,8"/>
-                <Button Content="Имущество и склад" Margin="0,0,0,8"/>
-                <Button x:Name="ReportsButton" Content="Отчёты" Margin="0,0,0,8"/>
+                <Button Content="Имущество и склад" Click="Items_Click" Margin="0,0,0,8"/>
+                <Button x:Name="ReportsButton" Content="Отчёты" Click="Reports_Click" Margin="0,0,0,8"/>
             </StackPanel>
         </DockPanel>
 
